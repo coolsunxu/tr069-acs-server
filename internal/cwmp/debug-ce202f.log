@@ -1,0 +1,8 @@
+{"data":{"offlineLen":0,"serial":"SN-204-FIRST","sessionID":true},"hypothesisId":"H2","location":"processor.go:nextRPCFragments","message":"pending empty after spin","sessionId":"ce202f","timestamp":1775480745933}
+{"data":{"offlineLen":0,"serial":"SN-GRM","sessionID":true},"hypothesisId":"H2","location":"processor.go:nextRPCFragments","message":"pending empty after spin","sessionId":"ce202f","timestamp":1775480745934}
+{"data":{"offlineLen":0,"serial":"SN-NCCFG","sessionID":true},"hypothesisId":"H2","location":"processor.go:nextRPCFragments","message":"pending empty after spin","sessionId":"ce202f","timestamp":1775480745935}
+{"data":{"offlineLen":0,"serial":"SN-NCCFG","sessionID":true},"hypothesisId":"H2","location":"processor.go:nextRPCFragments","message":"pending empty after spin","sessionId":"ce202f","timestamp":1775480745936}
+{"data":{"offlineLen":0,"serial":"SN-NCCFG","sessionID":true},"hypothesisId":"H2","location":"processor.go:nextRPCFragments","message":"pending empty after spin","sessionId":"ce202f","timestamp":1775480745946}
+{"data":{"offlineLen":0,"serial":"SN-ACS-MAX","sessionID":true},"hypothesisId":"H2","location":"processor.go:nextRPCFragments","message":"pending empty after spin","sessionId":"ce202f","timestamp":1775480745947}
+{"data":{"offlineLen":0,"serial":"SN-DEFAULT","sessionID":true},"hypothesisId":"H2","location":"processor.go:nextRPCFragments","message":"pending empty after spin","sessionId":"ce202f","timestamp":1775480745948}
+{"data":{"branch":"offline","offlineLen":1,"pendingLen":0,"rpcKind":"GetParameterValues","serial":"SN-BUNDLE","sessionIdSet":false},"hypothesisId":"H5","location":"registry.go:EnqueueRPC","message":"enqueue branch","sessionId":"ce202f","timestamp":1775480745948}

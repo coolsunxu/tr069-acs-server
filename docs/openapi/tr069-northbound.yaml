@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: tr069-acs-server Northbound API
+  description: |
+    北向入队接口，供 Yaak / Postman 等导入。`serialNumber` 须与 CPE Inform 中 DeviceId.SerialNumber 一致。
+    - **get** 对应 CWMP GetParameterValues
+    - **set** 对应 SetParameterValues
+    - **add** 对应 AddObject（父对象路径，通常以 `.` 结尾）
+    - **delete** 对应 DeleteObject（实例完整路径）
+    - **operate** 示例为 Reboot（与 USP Operate 不同，属 TR-069 执行类 RPC）
+  version: "1.0.0"
+
+servers:
+  - url: http://127.0.0.1:8083
+    description: 默认 apiHttpPort（见 configs/config.json）
+
+paths:
+  /api/device/enqueue:
+    post:
+      operationId: enqueueDeviceRpc
+      summary: 按序列号将一条 CWMP RPC 写入队列
+      tags:
+        - northbound
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnqueueRequest"
+            examples:
+              get:
+                summary: get（GetParameterValues）
+                value:
+                  serialNumber: "22524W5000317"
+                  rpc: GetParameterValues
+                  parameterNames:
+                    - Device.DeviceInfo.SerialNumber
+                    - Device.DeviceInfo.SoftwareVersion
+              set:
+                summary: set（SetParameterValues）
+                value:
+                  serialNumber: "22524W5000317"
+                  rpc: SetParameterValues
+                  parameters:
+                    - name: "Device.X_Custom.ExampleParam"
+                      value: "1"
+              add:
+                summary: add（AddObject）
+                description: objectName 为父多实例对象路径，需按设备数据模型修改
+                value:
+                  serialNumber: "22524W5000317"
+                  rpc: AddObject
+                  objectName: "Device.Services.VoiceService.VoiceProfile."
+              delete:
+                summary: delete（DeleteObject）
+                description: objectName 为待删除实例的完整路径
+                value:
+                  serialNumber: "22524W5000317"
+                  rpc: DeleteObject
+                  objectName: "Device.Services.VoiceService.VoiceProfile.1."
+              operate:
+                summary: operate（示例为 Reboot）
+                value:
+                  serialNumber: "22524W5000317"
+                  rpc: Reboot
+      responses:
+        "200":
+          description: 入队成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnqueueOk"
+              example:
+                msg: ok
+                serialNumber: "22524W5000317"
+                rpc: GetParameterValues
+        "400":
+          description: 参数错误
+        "500":
+          description: 入队失败
+
+components:
+  schemas:
+    EnqueueRequest:
+      type: object
+      required:
+        - serialNumber
+        - rpc
+      properties:
+        serialNumber:
+          type: string
+        rpc:
+          type: string
+          enum:
+            - GetParameterValues
+            - SetParameterValues
+            - Reboot
+            - AddObject
+            - DeleteObject
+        parameterNames:
+          type: array
+          items:
+            type: string
+        parameters:
+          type: array
+          items:
+            $ref: "#/components/schemas/ParamKV"
+        objectName:
+          type: string
+          description: AddObject / DeleteObject 必填
+    ParamKV:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+    EnqueueOk:
+      type: object
+      properties:
+        msg:
+          type: string
+        serialNumber:
+          type: string
+        rpc:
+          type: string

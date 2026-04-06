@@ -1,0 +1,27 @@
+{
+  "host": "0.0.0.0",
+  "cwmpPath": "/",
+  "acsTlsConfig": {
+    "useTls": false,
+    "certFilePath": "./CertWork/server.crt",
+    "keyFilePath": "./CertWork/server.key",
+    "caFilePath": "./CertWork/ca.crt",
+    "clientAuth": 0
+  },
+  "httpServerConfig": {
+    "httpPort": 8000,
+    "apiHttpPort": 8083,
+    "idleTimeout": 60
+  },
+  "cwmp": {
+    "informResponseMaxEnvelopes": 1,
+    "emptyPostSendGetRPCMethods": false,
+    "idleTimeoutSec": 0,
+    "closeConnectionAfterRpcResponse": false,
+    "clientIpSessionFallback": true,
+    "emptyPostIdleRespondNoContent": true
+  },
+  "api": {
+    "maxSyncWaitSec": 120
+  }
+}

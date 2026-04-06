@@ -1,0 +1,17 @@
+package cwmp
+
+import (
+	"testing"
+)
+
+// TestParseMessage_SOAPFault_genieacsSim 与 genieacs-sim 上行 Fault 形态一致：Body 内为 soap-env:Fault。
+func TestParseMessage_SOAPFault_genieacsSim(t *testing.T) {
+	s := `<?xml version="1.0" encoding="UTF-8"?> <soap-env:Envelope xmlns:soap-enc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap-env="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cwmp="urn:dslforum-org:cwmp-1-0"><soap-env:Header><cwmp:ID soap-env:mustUnderstand="1">x</cwmp:ID></soap-env:Header><soap-env:Body><soap-env:Fault><faultcode>Client</faultcode><faultstring>CWMP fault</faultstring><detail><cwmp:Fault><FaultCode>9000</FaultCode><FaultString>Method not supported</FaultString></cwmp:Fault></detail></soap-env:Fault></soap-env:Body></soap-env:Envelope>`
+	pm, err := ParseMessage([]byte(s))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pm.Kind != KindSOAPFault {
+		t.Fatalf("want KindSOAPFault, got %v", pm.Kind)
+	}
+}

@@ -1,0 +1,502 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Yaak API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8083"
+    }
+  ],
+  "paths": {
+    "/api/device/parameters/query-tree": {
+      "post": {
+        "summary": "getValues",
+        "parameters": [
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "content-type": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "application/json; charset=utf-8"
+              },
+              "date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Mon, 06 Apr 2026 13:11:32 GMT"
+              },
+              "content-length": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "822"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "errors": null,
+                  "results": [
+                    {
+                      "resolved_path": "InternetGatewayDevice.DeviceInfo.",
+                      "result_params": {
+                        "AdditionalSoftwareVersion": "1.0.0",
+                        "Description": "Huawei WiMAX Home Gateway",
+                        "DeviceLog": "",
+                        "HardwareVersion": "40501",
+                        "Manufacturer": "Huawei Technologies Co., Ltd.",
+                        "ManufacturerOUI": "202BC1",
+                        "ModelName": "BM632w",
+                        "ModemFirmwareVersion": "",
+                        "ProductClass": "BM632w",
+                        "ProvisioningCode": "",
+                        "SerialNumber": "000000",
+                        "SoftwareVersion": "V100R001IRQC56B017",
+                        "SpecVersion": "1",
+                        "UpTime": "213138"
+                      }
+                    },
+                    {
+                      "resolved_path": "InternetGatewayDevice.DeviceInfo.X_HUAWEI_PortalManagement.",
+                      "result_params": {
+                        "Enable": "false",
+                        "PortalUrl-Computer": "",
+                        "PortalUrl-Phone": "",
+                        "PortalUrl-STB": ""
+                      }
+                    },
+                    {
+                      "resolved_path": "InternetGatewayDevice.DeviceInfo.X_HUAWEI_ServiceManage.",
+                      "result_params": {
+                        "TelnetEnable": "true",
+                        "TelnetPort": "23"
+                      }
+                    }
+                  ],
+                  "serialNumber": "000000"
+                }
+              }
+            }
+          }
+        },
+        "x-yaak-request-id": "rq_jWctAADfDy",
+        "x-yaak-body-type": "application/json",
+        "tags": [
+          "tr069-acs-server"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\n  \"serialNumber\": \"${[ serialNumber ]}\",\n  \"timeoutSec\": 120,\n  \"maxDepth\": 64,\n  \"gpvBatchSize\": 32,\n  \"paths\": [\n    \"InternetGatewayDevice.DeviceInfo.\"\n  ]\n}"
+            }
+          }
+        }
+      }
+    },
+    "/api/device/enqueue": {
+      "post": {
+        "summary": "getNames",
+        "parameters": [
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "content-type": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "application/json; charset=utf-8"
+              },
+              "date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Mon, 06 Apr 2026 13:09:02 GMT"
+              },
+              "transfer-encoding": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "chunked"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "msg": "ok",
+                  "opId": "3333590d-e251-4a79-bb52-bf2c2849c4b6",
+                  "result": {
+                    "rpc": "GetParameterNames",
+                    "ok": true,
+                    "parameterInfos": [
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.Active",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.AddressSource",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.HostName",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.IPAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.Layer2Interface",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.LeaseTimeRemaining",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.MACAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.1.X_HUAWEI_DeviceType",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.Active",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.AddressSource",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.HostName",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.IPAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.Layer2Interface",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.LeaseTimeRemaining",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.MACAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.2.X_HUAWEI_DeviceType",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.Active",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.AddressSource",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.HostName",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.IPAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.Layer2Interface",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.LeaseTimeRemaining",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.MACAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.3.X_HUAWEI_DeviceType",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.Active",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.AddressSource",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.HostName",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.IPAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.Layer2Interface",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.LeaseTimeRemaining",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.MACAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.4.X_HUAWEI_DeviceType",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.Active",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.AddressSource",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.HostName",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.IPAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.Layer2Interface",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.LeaseTimeRemaining",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.MACAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.5.X_HUAWEI_DeviceType",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.Active",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.AddressSource",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.HostName",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.IPAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.Layer2Interface",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.LeaseTimeRemaining",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.MACAddress",
+                        "writable": false
+                      },
+                      {
+                        "name": "InternetGatewayDevice.LANDevice.1.Hosts.Host.6.X_HUAWEI_DeviceType",
+                        "writable": false
+                      }
+                    ]
+                  },
+                  "rpc": "GetParameterNames",
+                  "serialNumber": "000000"
+                }
+              }
+            }
+          }
+        },
+        "x-yaak-request-id": "rq_x5EtgLMrG2",
+        "x-yaak-body-type": "application/json",
+        "tags": [
+          "tr069-acs-server"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\n  \"serialNumber\": \"${[ serialNumber ]}\",\n  \"rpc\": \"GetParameterNames\",\n  \"waitTimeoutSec\": 30,\n  \"parameterPath\": \"InternetGatewayDevice.LANDevice.1.Hosts.Host.\"\n}"
+            }
+          }
+        }
+      }
+    },
+    "/api/mqtt/sendGetSupportDM": {
+      "post": {
+        "summary": "getSupportDM",
+        "parameters": [
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "x-yaak-request-id": "rq_wEF5WbPXV7",
+        "x-yaak-body-type": "application/json",
+        "tags": [
+          "tr069-acs-server"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mqtt/sendOperate": {
+      "post": {
+        "summary": "operate",
+        "parameters": [
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "x-yaak-request-id": "rq_FtzuJ9Toa9",
+        "x-yaak-body-type": "application/json",
+        "tags": [
+          "tr069-acs-server"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\n  \"serialNumber\": \"${[ serialNumber ]}\",\n  \"rpc\": \"Reboot\"\n}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "tr069-acs-server"
+    }
+  ],
+  "x-yaak-export": {
+    "requestCount": 8,
+    "responseBackedOperationCount": 2,
+    "generatedAt": "2026-04-06T13:14:02.714Z",
+    "duplicatePathMethodCount": 4
+  }
+}
